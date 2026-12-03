@@ -75,6 +75,7 @@ const destinationHubs = [
   { name: "Siliguri",  desc: "Hill weddings & North Bengal charm",      emoji: "🏔️", active: true,  badge: "Live Now"     },
   { name: "Amritsar",  desc: "Heritage & Punjabi grand weddings",       emoji: "🪔", active: true,  badge: "Live Now"     },
   { name: "Indore",    desc: "Central India's rising wedding hub",      emoji: "🌆", active: true,  badge: "Live Now"     },
+  { name: "Pune",      desc: "Garden resorts & Maharashtrian weddings",  emoji: "🌸", active: true,  badge: "Live Now"     },
   { name: "Goa",       desc: "Beach & resort weddings",                 emoji: "🌊", active: false, badge: "Coming Soon"  },
   { name: "Udaipur",   desc: "Lake palace & heritage venues",           emoji: "💎", active: false, badge: "Coming Soon"  },
   { name: "Varanasi",  desc: "Spiritual riverside ceremonies",          emoji: "🕊️", active: false, badge: "Coming Soon"  },
