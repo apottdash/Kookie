@@ -24,18 +24,19 @@ export default function Layout({ children, onSearch }: LayoutProps) {
     let cancelled = false;
     supabase
       .from("couples")
-      .select("display_name")
+      .select("city")
       .eq("principal", user.id)
       .maybeSingle()
-      .then(({ data }) => {
-        if (cancelled) return;
-        if (!data || !data.display_name) {
-          setShowOnboarding(true);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setShowOnboarding(true);
-      });
+      .then(
+        ({ data }) => {
+          if (cancelled) return;
+          // Show onboarding if no couples row yet, or city not set (onboarding incomplete)
+          if (!data || !data.city) setShowOnboarding(true);
+        },
+        () => {
+          if (!cancelled) setShowOnboarding(true);
+        },
+      );
     return () => {
       cancelled = true;
     };

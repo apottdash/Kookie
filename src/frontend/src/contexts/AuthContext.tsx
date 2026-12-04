@@ -8,8 +8,10 @@ interface AuthContextValue {
   principalText: string | null;
   isLoading: boolean;
   login: () => void;
+  signup: () => void;
   logout: () => Promise<void>;
   authModalOpen: boolean;
+  authModalInitialTab: "signin" | "signup";
   openAuthModal: () => void;
   closeAuthModal: () => void;
 }
@@ -20,8 +22,10 @@ const AuthContext = createContext<AuthContextValue>({
   principalText: null,
   isLoading: false,
   login: () => {},
+  signup: () => {},
   logout: async () => {},
   authModalOpen: false,
+  authModalInitialTab: "signin",
   openAuthModal: () => {},
   closeAuthModal: () => {},
 });
@@ -30,6 +34,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalInitialTab, setAuthModalInitialTab] = useState<"signin" | "signup">("signin");
 
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) {
@@ -63,10 +68,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isLoggedIn: !!user,
         principalText: user?.id ?? null,
         isLoading,
-        login: () => setAuthModalOpen(true),
+        login: () => { setAuthModalInitialTab("signin"); setAuthModalOpen(true); },
+        signup: () => { setAuthModalInitialTab("signup"); setAuthModalOpen(true); },
         logout,
         authModalOpen,
-        openAuthModal: () => setAuthModalOpen(true),
+        authModalInitialTab,
+        openAuthModal: () => { setAuthModalInitialTab("signin"); setAuthModalOpen(true); },
         closeAuthModal: () => setAuthModalOpen(false),
       }}
     >

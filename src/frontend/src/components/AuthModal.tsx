@@ -9,8 +9,8 @@ import { supabase } from "../lib/supabase";
 type Tab = "signin" | "signup" | "forgot" | "magic";
 
 export default function AuthModal() {
-  const { closeAuthModal } = useAuth();
-  const [tab, setTab] = useState<Tab>("signin");
+  const { closeAuthModal, authModalInitialTab } = useAuth();
+  const [tab, setTab] = useState<Tab>(authModalInitialTab);
   const [loading, setLoading] = useState(false);
 
   const [name, setName] = useState("");

@@ -97,7 +97,7 @@ function formatCount(n: bigint): string {
 }
 
 export default function HomePage() {
-  const { isLoggedIn, login } = useAuth();
+  const { isLoggedIn, login, signup } = useAuth();
 
   return (
     <div className="pb-20 md:pb-0 overflow-x-hidden">
@@ -291,7 +291,7 @@ export default function HomePage() {
                       <Button
                         variant="outline"
                         className="w-full border-primary/30 text-primary hover:bg-primary/8 rounded-full"
-                        onClick={login}
+                        onClick={signup}
                         data-ocid="home.portal_couple_signup"
                       >
                         Create Free Account
